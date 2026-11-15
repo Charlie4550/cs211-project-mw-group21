@@ -1,0 +1,95 @@
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// Checks whether the input contains exactly 16 digits
+bool validateInput(const string& input)
+{
+    if (input.length() != 16)
+    {
+        return false;
+    }
+
+    for (int i = 0; i < input.length(); i++)
+    {
+        if (input[i] < '0' || input[i] > '9')
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Checks whether the number passes the Luhn algorithm
+bool checkLuhn(const string& number)
+{
+    int sum = 0;
+    bool doubleDigit = false;
+
+    // Start at the rightmost digit and move left
+    for (int i = number.length() - 1; i >= 0; i--)
+    {
+        int digit = number[i] - '0';
+
+        if (doubleDigit)
+        {
+            digit *= 2;
+
+            if (digit > 9)
+            {
+                digit -= 9;
+            }
+        }
+
+        sum += digit;
+
+        // Alternate between doubling and not doubling
+        doubleDigit = !doubleDigit;
+    }
+
+    return sum % 10 == 0;
+}
+
+// Main program
+int main()
+{
+    string number;
+
+    while (true)
+    {
+        cout << "\nEnter a 16-digit number (or Q to quit): ";
+        getline(cin, number);
+
+        // Exit the program
+        if (number == "Q" || number == "q")
+        {
+            cout << "Exiting Luhn verification. Goodbye!" << endl;
+            break;
+        }
+
+        // Check input format
+        if (validateInput(number))
+        {
+            cout << "Input format is valid!" << endl;
+
+            // Check Luhn checksum
+            if (checkLuhn(number))
+            {
+                cout << "Luhn checksum PASSED!" << endl;
+            }
+            else
+            {
+                cout << "Luhn checksum FAILED!" << endl;
+            }
+        }
+        else
+        {
+            cout << "Invalid input! Please enter exactly 16 digits." << endl;
+        }
+    }
+
+    return 0;
+}
